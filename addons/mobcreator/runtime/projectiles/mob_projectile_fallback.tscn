@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/mobcreator/runtime/projectiles/mob_projectile_fallback.gd" id="1_fallback"]
+
+[node name="MobProjectileFallback" type="Area2D"]
+collision_layer = 64
+collision_mask = 128
+script = ExtResource("1_fallback")

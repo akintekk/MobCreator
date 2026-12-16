@@ -1,0 +1,35 @@
+{
+	"name": "Goblin Scout",
+	"mob_type": "humanoid",
+	"faction": "goblins",
+	"stats": {
+		"max_health": 60,
+		"defence": 2,
+		"attack": 8,
+		"dexterity": 5,
+		"max_mana": 0,
+		"mana_regeneration": 0,
+		"xp_drop": 15
+	},
+	"movement_preset": "Patrol",
+	"combat_preset": "Melee Rushdown",
+	"animation_mode": "AnimationTree",
+	"anim_tree_root_path": "",
+	"direction_mode": "8-dir",
+	"sprite_path": "",
+	"spritesheet_json": "",
+	"collision_layers": 4,
+	"collision_masks": 1,
+	"save_behavior_scene": false,
+	"loot_table_path": "",
+	"blackboard": {
+		"movement": {
+			"aggro_range": 250.0,
+			"waypoint_count": 3
+		},
+		"combat": {
+			"attack_range": 46.0,
+			"attack_cooldown": 1.4
+		}
+	}
+}

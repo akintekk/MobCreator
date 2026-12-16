@@ -1,0 +1,1229 @@
+[gd_scene format=3 uid="uid://ptduj50ry46l"]
+
+[ext_resource type="Script" uid="uid://dl2jt1ed0s6gg" path="res://addons/mobcreator/ui/editor/mob_creator_editor.gd" id="1_l65x0"]
+[ext_resource type="Theme" uid="uid://ddjc4tgrv2n4f" path="res://addons/mobcreator/ui/editor/editor_theme.tres" id="1_m4rrc"]
+[ext_resource type="Texture2D" uid="uid://b5he7kmks5dy4" path="res://addons/mobcreator/assets/discord_logo_light.png" id="2_8rktg"]
+[ext_resource type="Texture2D" uid="uid://cbuya86yxo1bd" path="res://addons/mobcreator/assets/yt_logo.png" id="2_g0r0g"]
+[ext_resource type="Texture2D" uid="uid://dk25phmp1t7da" path="res://addons/mobcreator/assets/ig_logo.png" id="3_dtfo1"]
+[ext_resource type="Texture2D" uid="uid://cgwbsx6nunq8s" path="res://addons/mobcreator/assets/plugin_logo.png" id="3_v2pup"]
+[ext_resource type="Texture2D" uid="uid://b8co2yc216q48" path="res://addons/mobcreator/assets/kofi_symbol.png" id="6_kofi"]
+[ext_resource type="Script" uid="uid://g1if3p2bwvdv" path="res://addons/mobcreator/ui/editor/editor_links.gd" id="7_links"]
+[ext_resource type="Texture2D" uid="uid://c5ewumnd4vu2e" path="res://addons/mobcreator/assets/dice-two.svg" id="7_m4rrc"]
+[ext_resource type="Texture2D" uid="uid://cgrqgyxbm1ojb" path="res://addons/mobcreator/assets/shield-question.svg" id="8_8rktg"]
+[ext_resource type="Texture2D" uid="uid://d1w7ajqujvvai" path="res://addons/mobcreator/assets/swords.png" id="8_ani87"]
+[ext_resource type="Script" uid="uid://dx7n1emnnmgtg" path="res://addons/mobcreator/ui/editor/tooltip_label.gd" id="9_ttlbl"]
+[ext_resource type="StyleBox" uid="uid://ojymsopnmvlq" path="res://addons/mobcreator/ui/editor/separator_simple_light.tres" id="10_ani87"]
+[ext_resource type="Shader" uid="uid://dou8fwxr31i84" path="res://addons/mobcreator/ui/editor/separator_glow.gdshader" id="11_ani87"]
+[ext_resource type="Script" uid="uid://bqaajck8t4yfw" path="res://addons/mobcreator/ui/editor/animated_separator.gd" id="12_hhfpj"]
+[ext_resource type="Texture2D" uid="uid://cy6odyryspf7g" path="res://addons/mobcreator/ui/editor/skull.png" id="16_17xjf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dtfo1"]
+shader = ExtResource("11_ani87")
+shader_parameter/base_color = Color(0.5372549, 0.7058824, 0.98039216, 1)
+shader_parameter/glow_color = Color(1, 1, 1, 1)
+shader_parameter/glow_pos = 1.25
+shader_parameter/glow_width = 0.01999999955297
+shader_parameter/glow_strength = 0.74000003515
+shader_parameter/glow_active = 0.0
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_pq667"]
+color = Color(0.4815908, 0.4815908, 0.4815908, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_npc_notice"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+bg_color = Color(0.105, 0.115, 0.155, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.55, 0.75, 1)
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_stats"]
+
+[sub_resource type="DPITexture" id="DPITexture_17xjf"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#7582a8\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-layers preview-icon\"><path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/></svg>"
+
+[sub_resource type="DPITexture" id="DPITexture_5ld1s"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#7582a8\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-book-copy preview-icon\"><path d=\"M5 7a2 2 0 0 0-2 2v11\"/><path d=\"M5.803 18H5a2 2 0 0 0 0 4h9.5a.5.5 0 0 0 .5-.5V21\"/><path d=\"M9 15V4a2 2 0 0 1 2-2h9.5a.5.5 0 0 1 .5.5v14a.5.5 0 0 1-.5.5H11a2 2 0 0 1 0-4h10\"/></svg>"
+
+[node name="Control" type="Panel" unique_id=325356505]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_m4rrc")
+script = ExtResource("1_l65x0")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1311693983]
+layout_mode = 0
+offset_left = 628.0
+offset_top = 20.0
+offset_right = 1105.0
+offset_bottom = 144.0
+theme = ExtResource("1_m4rrc")
+
+[node name="Links1" type="HBoxContainer" parent="VBoxContainer" unique_id=1518053847]
+layout_mode = 2
+size_flags_horizontal = 8
+theme = ExtResource("1_m4rrc")
+theme_override_constants/separation = 10
+script = ExtResource("7_links")
+
+[node name="ig" type="TextureButton" parent="VBoxContainer/Links1" unique_id=1089757471]
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0, 0.255)
+tooltip_text = "Check me out on instagram"
+texture_normal = ExtResource("3_dtfo1")
+stretch_mode = 0
+
+[node name="Discord" type="TextureButton" parent="VBoxContainer/Links1" unique_id=783875675]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Join the Discord server"
+texture_normal = ExtResource("2_8rktg")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="yt_button" type="TextureButton" parent="VBoxContainer/Links1" unique_id=670779586]
+layout_mode = 2
+tooltip_text = "Watch on YouTube"
+texture_normal = ExtResource("2_g0r0g")
+
+[node name="plugin_logo" type="TextureRect" parent="VBoxContainer/Links1" unique_id=1907808752]
+texture_filter = 1
+custom_maximum_size = Vector2(35, 35)
+layout_mode = 2
+texture = ExtResource("3_v2pup")
+
+[node name="plugin_title" type="RichTextLabel" parent="VBoxContainer/Links1" unique_id=1890979708]
+custom_minimum_size = Vector2(100, 0)
+clip_contents = false
+layout_mode = 2
+text = "MobCreator"
+
+[node name="Version" type="Label" parent="VBoxContainer/Links1" unique_id=1730268549]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.6509804, 0.8901961, 0.6313726, 1)
+text = "   v1.0.0"
+horizontal_alignment = 2
+
+[node name="Kofi" type="TextureButton" parent="VBoxContainer/Links1" unique_id=1284735201]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Support MobCreator on Ko-fi"
+texture_normal = ExtResource("6_kofi")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Links2" type="HBoxContainer" parent="VBoxContainer" unique_id=190214501]
+layout_mode = 2
+
+[node name="Contribute" type="LinkButton" parent="VBoxContainer/Links2" unique_id=1986050893]
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Contribute on GitHub"
+text = "Contribute"
+underline = 1
+
+[node name="ReportBug" type="LinkButton" parent="VBoxContainer" unique_id=452314656]
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Report a bug on GitHub"
+text = "🐛 Report a bug!"
+underline = 1
+
+[node name="TabContainer" type="TabContainer" parent="." unique_id=1562380510]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 0
+offset_right = 620.0
+offset_bottom = 784.0
+theme = ExtResource("1_m4rrc")
+current_tab = 1
+drag_to_rearrange_enabled = true
+tab_0/title = "Base Stats"
+tab_0/icon = ExtResource("7_m4rrc")
+tab_1/title = "Create Mob"
+tab_1/icon = ExtResource("8_ani87")
+tab_2/title = "Create NPC"
+tab_2/icon = ExtResource("8_8rktg")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer" unique_id=1756942379]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 0
+metadata/_tab_name = "Base Stats"
+
+[node name="BaseStats" type="VBoxContainer" parent="TabContainer/VBoxContainer" unique_id=1063908275]
+layout_mode = 2
+
+[node name="IdentitySeparator" type="HSeparator" parent="TabContainer/VBoxContainer/BaseStats" unique_id=473724667]
+material = SubResource("ShaderMaterial_dtfo1")
+custom_maximum_size = Vector2(-1, 4)
+layout_mode = 2
+theme = ExtResource("1_m4rrc")
+theme_override_styles/separator = SubResource("StyleBoxLine_pq667")
+script = ExtResource("12_hhfpj")
+sweep_duration = 0.8
+
+[node name="IdentityLabel" type="Label" parent="TabContainer/VBoxContainer/BaseStats" unique_id=271855129]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Identity"
+horizontal_alignment = 1
+
+[node name="MobNameHBox" type="HBoxContainer" parent="TabContainer/VBoxContainer/BaseStats" unique_id=1414208246]
+layout_mode = 2
+
+[node name="MobNameLabel" type="Label" parent="TabContainer/VBoxContainer/BaseStats/MobNameHBox" unique_id=1768744060]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Mob Name:"
+
+[node name="MobNameEdit" type="LineEdit" parent="TabContainer/VBoxContainer/BaseStats/MobNameHBox" unique_id=2040410506]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "e.g. Goblin Scout"
+
+[node name="MobTypeHBox" type="HBoxContainer" parent="TabContainer/VBoxContainer/BaseStats" unique_id=1603933646]
+layout_mode = 2
+
+[node name="MobTypeLabel" type="Label" parent="TabContainer/VBoxContainer/BaseStats/MobTypeHBox" unique_id=1794280138]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Mob Type:"
+
+[node name="MobTypeEdit" type="OptionButton" parent="TabContainer/VBoxContainer/BaseStats/MobTypeHBox" unique_id=883850136]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 6
+popup/item_0/text = "Humanoid"
+popup/item_0/id = 0
+popup/item_1/text = "Beast"
+popup/item_1/id = 1
+popup/item_2/text = "Construct"
+popup/item_2/id = 2
+popup/item_3/text = "Undead"
+popup/item_3/id = 3
+popup/item_4/text = "Elite"
+popup/item_4/id = 4
+popup/item_5/text = "Boss"
+popup/item_5/id = 5
+
+[node name="FactionHBox" type="HBoxContainer" parent="TabContainer/VBoxContainer/BaseStats" unique_id=467906851]
+layout_mode = 2
+
+[node name="FactionLabel" type="Label" parent="TabContainer/VBoxContainer/BaseStats/FactionHBox" unique_id=921119019]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Faction:"
+
+[node name="FactionEdit" type="LineEdit" parent="TabContainer/VBoxContainer/BaseStats/FactionHBox" unique_id=719719252]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Optional"
+
+[node name="QuickSetupSeparator" type="HSeparator" parent="TabContainer/VBoxContainer/BaseStats" unique_id=2000000001]
+layout_mode = 2
+theme_type_variation = &"HSeparatorElaborate"
+
+[node name="QuickSetupLabel" type="Label" parent="TabContainer/VBoxContainer/BaseStats" unique_id=2000000002]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Quick Setup"
+
+[node name="QuickSetupHint" type="Label" parent="TabContainer/VBoxContainer/BaseStats" unique_id=2000000003]
+layout_mode = 2
+text = "Try an Encounter Difficulty preset (DEF, DEX, mana currently not included)"
+autowrap_mode = 2
+
+[node name="QuickSetupHBox" type="HBoxContainer" parent="TabContainer/VBoxContainer/BaseStats" unique_id=2000000004]
+layout_mode = 2
+
+[node name="EasyStatsButton" type="Button" parent="TabContainer/VBoxContainer/BaseStats/QuickSetupHBox" unique_id=2000000005]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Applies the Tier 1 ordinary balance baseline (Easy)."
+toggle_mode = true
+button_group = SubResource("ButtonGroup_stats")
+text = "Easy"
+
+[node name="MediumStatsButton" type="Button" parent="TabContainer/VBoxContainer/BaseStats/QuickSetupHBox" unique_id=2000000006]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Applies the Tier 2 ordinary balance baseline (Medium)."
+toggle_mode = true
+button_group = SubResource("ButtonGroup_stats")
+text = "Medium"
+
+[node name="HardStatsButton" type="Button" parent="TabContainer/VBoxContainer/BaseStats/QuickSetupHBox" unique_id=2000000007]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Applies the Tier 3 ordinary balance baseline (Hard)."
+toggle_mode = true
+button_group = SubResource("ButtonGroup_stats")
+text = "Hard"
+
+[node name="CustomStatsButton" type="Button" parent="TabContainer/VBoxContainer/BaseStats/QuickSetupHBox" unique_id=2000000008]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Any manual stat change switches the preset to Custom."
+disabled = true
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_stats")
+text = "Custom"
+
+[node name="StatsSeparator" type="HSeparator" parent="TabContainer/VBoxContainer/BaseStats" unique_id=1094729838]
+layout_mode = 2
+theme_override_styles/separator = ExtResource("10_ani87")
+
+[node name="StatsLabel" type="Label" parent="TabContainer/VBoxContainer/BaseStats" unique_id=1050583222]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Stats"
+horizontal_alignment = 1
+
+[node name="BaseMaxHealthHBox" type="HBoxContainer" parent="TabContainer/VBoxContainer/BaseStats" unique_id=1910910606]
+layout_mode = 2
+
+[node name="BaseMaxHealthLabel" type="Label" parent="TabContainer/VBoxContainer/BaseStats/BaseMaxHealthHBox" unique_id=1054419514]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "base_max_health:"
+
+[node name="BaseMaxHealthEdit" type="SpinBox" parent="TabContainer/VBoxContainer/BaseStats/BaseMaxHealthHBox" unique_id=1304712366]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 1.0
+max_value = 4999.0
+value = 100.0
+
+[node name="BaseDefenceHBox" type="HBoxContainer" parent="TabContainer/VBoxContainer/BaseStats" unique_id=765062485]
+layout_mode = 2
+
+[node name="BaseDefenceLabel" type="Label" parent="TabContainer/VBoxContainer/BaseStats/BaseDefenceHBox" unique_id=1694607994]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "base_defence:"
+
+[node name="BaseDefenceEdit" type="SpinBox" parent="TabContainer/VBoxContainer/BaseStats/BaseDefenceHBox" unique_id=1862896913]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 499.0
+value = 10.0
+
+[node name="BaseAttackHBox" type="HBoxContainer" parent="TabContainer/VBoxContainer/BaseStats" unique_id=680624081]
+layout_mode = 2
+
+[node name="BaseAttackLabel" type="Label" parent="TabContainer/VBoxContainer/BaseStats/BaseAttackHBox" unique_id=853771247]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "base_attack:"
+
+[node name="BaseAttackEdit" type="SpinBox" parent="TabContainer/VBoxContainer/BaseStats/BaseAttackHBox" unique_id=1277330021]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 499.0
+value = 10.0
+
+[node name="BaseDexterityHBox" type="HBoxContainer" parent="TabContainer/VBoxContainer/BaseStats" unique_id=575113473]
+layout_mode = 2
+
+[node name="BaseDexterityLabel" type="Label" parent="TabContainer/VBoxContainer/BaseStats/BaseDexterityHBox" unique_id=2031068974]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "base_dexterity:"
+
+[node name="BaseDexterityEdit" type="SpinBox" parent="TabContainer/VBoxContainer/BaseStats/BaseDexterityHBox" unique_id=1374985549]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 499.0
+value = 10.0
+
+[node name="BaseMaxManaHBox" type="HBoxContainer" parent="TabContainer/VBoxContainer/BaseStats" unique_id=1069441093]
+layout_mode = 2
+
+[node name="BaseMaxManaLabel" type="Label" parent="TabContainer/VBoxContainer/BaseStats/BaseMaxManaHBox" unique_id=1889502202]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "base_max_mana:"
+
+[node name="BaseMaxManaEdit" type="SpinBox" parent="TabContainer/VBoxContainer/BaseStats/BaseMaxManaHBox" unique_id=11846592]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 4999.0
+value = 100.0
+
+[node name="ManaRegenerationHBox" type="HBoxContainer" parent="TabContainer/VBoxContainer/BaseStats" unique_id=603019974]
+layout_mode = 2
+
+[node name="ManaRegenerationLabel" type="Label" parent="TabContainer/VBoxContainer/BaseStats/ManaRegenerationHBox" unique_id=518677274]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "mana_regeneration:"
+
+[node name="ManaRegenerationEdit" type="SpinBox" parent="TabContainer/VBoxContainer/BaseStats/ManaRegenerationHBox" unique_id=1316444028]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+step = 0.1
+value = 2.0
+
+[node name="StatsSeparator2" type="HSeparator" parent="TabContainer/VBoxContainer/BaseStats" unique_id=1207527321]
+visible = false
+layout_mode = 2
+theme_override_styles/separator = ExtResource("10_ani87")
+
+[node name="BaseXpDropHBox" type="HBoxContainer" parent="TabContainer/VBoxContainer/BaseStats" unique_id=222400201]
+layout_mode = 2
+
+[node name="BaseXpDropLabel" type="Label" parent="TabContainer/VBoxContainer/BaseStats/BaseXpDropHBox" unique_id=1262206580]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "base_xp_drop:"
+
+[node name="BaseXpDropEdit" type="SpinBox" parent="TabContainer/VBoxContainer/BaseStats/BaseXpDropHBox" unique_id=1352175531]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 9999.0
+value = 100.0
+
+[node name="StatsSeparator3" type="HSeparator" parent="TabContainer/VBoxContainer/BaseStats" unique_id=914789136]
+layout_mode = 2
+
+[node name="CreateMobTab" type="VBoxContainer" parent="TabContainer" unique_id=475171964]
+layout_mode = 2
+offset_transform_enabled = true
+metadata/_tab_index = 1
+metadata/_tab_name = "Create Mob"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="TabContainer/CreateMobTab" unique_id=2000000015]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Other" type="VBoxContainer" parent="TabContainer/CreateMobTab/ScrollContainer" unique_id=684567206]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+
+[node name="CombatPresetHBox" type="HBoxContainer" parent="TabContainer/CreateMobTab/ScrollContainer/Other" unique_id=1148135119]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="CombatPresetLabel" type="Label" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CombatPresetHBox" unique_id=510234171]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Combat Preset:"
+
+[node name="CombatPresetEdit" type="OptionButton" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CombatPresetHBox" unique_id=1154342536]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 6
+popup/item_0/text = "Melee Rushdown"
+popup/item_0/id = 0
+popup/item_1/text = "Ranged Kiter"
+popup/item_1/id = 1
+popup/item_2/text = "Burst and Retreat"
+popup/item_2/id = 2
+popup/item_3/text = "Berserker"
+popup/item_3/id = 3
+popup/item_4/text = "Pack Signal"
+popup/item_4/id = 4
+popup/item_5/text = "Turret"
+popup/item_5/id = 5
+
+[node name="MovementPresetHBox" type="HBoxContainer" parent="TabContainer/CreateMobTab/ScrollContainer/Other" unique_id=511941235]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="MovementPresetLabel" type="Label" parent="TabContainer/CreateMobTab/ScrollContainer/Other/MovementPresetHBox" unique_id=498886687]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_m4rrc")
+text = "Movement Preset:"
+
+[node name="MovementPresetEdit" type="OptionButton" parent="TabContainer/CreateMobTab/ScrollContainer/Other/MovementPresetHBox" unique_id=2083735888]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 5
+popup/item_0/text = "Patrol"
+popup/item_0/id = 0
+popup/item_1/text = "Sentry"
+popup/item_1/id = 1
+popup/item_2/text = "Charge"
+popup/item_2/id = 2
+popup/item_3/text = "Strafe"
+popup/item_3/id = 3
+popup/item_4/text = "Flee"
+popup/item_4/id = 4
+
+[node name="BehaviorLabel" type="Label" parent="TabContainer/CreateMobTab/ScrollContainer/Other" unique_id=689765972]
+layout_mode = 2
+text = "AI / Behavior"
+
+[node name="BlackboardSeparator" type="HSeparator" parent="TabContainer/CreateMobTab/ScrollContainer/Other" unique_id=1181323287]
+layout_mode = 2
+
+[node name="BlackboardSection" type="FoldableContainer" parent="TabContainer/CreateMobTab/ScrollContainer/Other" unique_id=2133490490]
+layout_mode = 2
+theme = ExtResource("1_m4rrc")
+theme_override_colors/collapsed_font_color = Color(1, 1, 1, 1)
+title = "Blackboard Properties"
+title_alignment = 1
+
+[node name="BlackboardConfigContainer" type="VBoxContainer" parent="TabContainer/CreateMobTab/ScrollContainer/Other/BlackboardSection" unique_id=545936349]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_m4rrc")
+
+[node name="CustomKeysSeparator" type="HSeparator" parent="TabContainer/CreateMobTab/ScrollContainer/Other" unique_id=835795614]
+layout_mode = 2
+
+[node name="CustomKeysSection" type="FoldableContainer" parent="TabContainer/CreateMobTab/ScrollContainer/Other" unique_id=1375335629]
+layout_mode = 2
+title = "Custom Keys"
+
+[node name="CustomKeysContainer" type="VBoxContainer" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CustomKeysSection" unique_id=182770708]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SaveBehaviorSceneCheckbox" type="CheckBox" parent="TabContainer/CreateMobTab/ScrollContainer/Other" unique_id=387568046]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Save behavior to standalone .tscn file"
+
+[node name="AssetsSeparator" type="HSeparator" parent="TabContainer/CreateMobTab/ScrollContainer/Other" unique_id=121883889]
+layout_mode = 2
+
+[node name="AssetsLabel" type="Label" parent="TabContainer/CreateMobTab/ScrollContainer/Other" unique_id=1283704775]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Visuals & Assets"
+horizontal_alignment = 1
+
+[node name="AnimModeHBox" type="HBoxContainer" parent="TabContainer/CreateMobTab/ScrollContainer/Other" unique_id=1700090852]
+layout_mode = 2
+
+[node name="AnimModeLabel" type="Label" parent="TabContainer/CreateMobTab/ScrollContainer/Other/AnimModeHBox" unique_id=605491338]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Animation Mode:"
+
+[node name="AnimModeEdit" type="OptionButton" parent="TabContainer/CreateMobTab/ScrollContainer/Other/AnimModeHBox" unique_id=1631099003]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 1
+item_count = 3
+popup/item_0/text = "AnimatedSprite2D"
+popup/item_0/id = 0
+popup/item_1/text = "AnimationTree"
+popup/item_1/id = 1
+popup/item_2/text = "Layered parts"
+popup/item_2/id = 2
+
+[node name="SpritePathHBox" type="HBoxContainer" parent="TabContainer/CreateMobTab/ScrollContainer/Other" unique_id=965460008]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="SpritePathLabel" type="Label" parent="TabContainer/CreateMobTab/ScrollContainer/Other/SpritePathHBox" unique_id=1048712234]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Sprite Sheet:"
+
+[node name="SpritePathEdit" type="LineEdit" parent="TabContainer/CreateMobTab/ScrollContainer/Other/SpritePathHBox" unique_id=1677394476]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "res://path/to/sprite.png"
+
+[node name="SpritePickButton" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/SpritePathHBox" unique_id=264557916]
+unique_name_in_owner = true
+layout_mode = 2
+text = "..."
+
+[node name="SpriteJsonHBox" type="HBoxContainer" parent="TabContainer/CreateMobTab/ScrollContainer/Other" unique_id=1634535809]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="SpriteJsonLabel" type="Label" parent="TabContainer/CreateMobTab/ScrollContainer/Other/SpriteJsonHBox" unique_id=1989723594]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Sprite Sheet JSON:"
+
+[node name="SpriteJsonEdit" type="LineEdit" parent="TabContainer/CreateMobTab/ScrollContainer/Other/SpriteJsonHBox" unique_id=1539707106]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "res://path/to/sprite.json"
+
+[node name="SpriteJsonPickButton" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/SpriteJsonHBox" unique_id=1477168911]
+unique_name_in_owner = true
+layout_mode = 2
+text = "..."
+
+[node name="AnimTreeRootPathHBox" type="HBoxContainer" parent="TabContainer/CreateMobTab/ScrollContainer/Other" unique_id=1819162245]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="AnimTreeRootPathLabel" type="Label" parent="TabContainer/CreateMobTab/ScrollContainer/Other/AnimTreeRootPathHBox" unique_id=1933847450]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Animation Root Node:"
+
+[node name="AnimTreeRootPathEdit" type="LineEdit" parent="TabContainer/CreateMobTab/ScrollContainer/Other/AnimTreeRootPathHBox" unique_id=718732389]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "res://path/to/root_node.tres"
+
+[node name="AnimTreePickButton" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/AnimTreeRootPathHBox" unique_id=548365355]
+unique_name_in_owner = true
+layout_mode = 2
+text = "..."
+
+[node name="DirectionModeHBox" type="HBoxContainer" parent="TabContainer/CreateMobTab/ScrollContainer/Other" unique_id=7734221]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="DirectionModeLabel" type="Label" parent="TabContainer/CreateMobTab/ScrollContainer/Other/DirectionModeHBox" unique_id=7734222]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Direction Mode:"
+
+[node name="DirectionModeEdit" type="OptionButton" parent="TabContainer/CreateMobTab/ScrollContainer/Other/DirectionModeHBox" unique_id=7734223]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 2
+popup/item_0/text = "8-dir"
+popup/item_0/id = 0
+popup/item_1/text = "4-dir (E/W only)"
+popup/item_1/id = 1
+
+[node name="ProjectileProfilePathHBox" type="HBoxContainer" parent="TabContainer/CreateMobTab/ScrollContainer/Other" unique_id=691184165]
+layout_mode = 2
+
+[node name="ProjectileProfilePathLabel" type="Label" parent="TabContainer/CreateMobTab/ScrollContainer/Other/ProjectileProfilePathHBox" unique_id=2140498677]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Projectile Profile:"
+
+[node name="ProjectileProfilePathEdit" type="LineEdit" parent="TabContainer/CreateMobTab/ScrollContainer/Other/ProjectileProfilePathHBox" unique_id=1995304392]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "res://path/to/profile.tres"
+
+[node name="ProjectileProfilePickButton" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/ProjectileProfilePathHBox" unique_id=1077309372]
+unique_name_in_owner = true
+layout_mode = 2
+text = "..."
+
+[node name="ProjectileSheetPathHBox" type="HBoxContainer" parent="TabContainer/CreateMobTab/ScrollContainer/Other" unique_id=920023534]
+layout_mode = 2
+
+[node name="ProjectileSheetPathLabel" type="Label" parent="TabContainer/CreateMobTab/ScrollContainer/Other/ProjectileSheetPathHBox" unique_id=2502269]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Projectile Sheet:"
+
+[node name="ProjectileSheetPathEdit" type="LineEdit" parent="TabContainer/CreateMobTab/ScrollContainer/Other/ProjectileSheetPathHBox" unique_id=1963117208]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "res://path/to/sheet.png"
+
+[node name="ProjectileSheetPickButton" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/ProjectileSheetPathHBox" unique_id=1103432708]
+unique_name_in_owner = true
+layout_mode = 2
+text = "..."
+
+[node name="ProjectileFramesHBox" type="HBoxContainer" parent="TabContainer/CreateMobTab/ScrollContainer/Other" unique_id=2000000009]
+layout_mode = 2
+
+[node name="ProjectileFramesLabel" type="Label" parent="TabContainer/CreateMobTab/ScrollContainer/Other/ProjectileFramesHBox" unique_id=2000000010]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Projectile Frames:"
+
+[node name="ProjectileFramesSpin" type="SpinBox" parent="TabContainer/CreateMobTab/ScrollContainer/Other/ProjectileFramesHBox" unique_id=2000000011]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 1.0
+max_value = 256.0
+value = 1.0
+
+[node name="ProjectileFpsHBox" type="HBoxContainer" parent="TabContainer/CreateMobTab/ScrollContainer/Other" unique_id=2000000012]
+layout_mode = 2
+
+[node name="ProjectileFpsLabel" type="Label" parent="TabContainer/CreateMobTab/ScrollContainer/Other/ProjectileFpsHBox" unique_id=2000000013]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Projectile FPS:"
+
+[node name="ProjectileFpsSpin" type="SpinBox" parent="TabContainer/CreateMobTab/ScrollContainer/Other/ProjectileFpsHBox" unique_id=2000000014]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 1.0
+max_value = 60.0
+value = 12.0
+
+[node name="HSeparator" type="HSeparator" parent="TabContainer/CreateMobTab/ScrollContainer/Other" unique_id=464703724]
+layout_mode = 2
+
+[node name="LootTablePathHBox" type="HBoxContainer" parent="TabContainer/CreateMobTab/ScrollContainer/Other" unique_id=1309012542]
+layout_mode = 2
+
+[node name="LootTablePathLabel" type="Label" parent="TabContainer/CreateMobTab/ScrollContainer/Other/LootTablePathHBox" unique_id=1327229824]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Loot Table:"
+
+[node name="LootTablePathEdit" type="LineEdit" parent="TabContainer/CreateMobTab/ScrollContainer/Other/LootTablePathHBox" unique_id=311238513]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "res://path/to/loot.tres"
+
+[node name="LootTablePickButton" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/LootTablePathHBox" unique_id=1996206829]
+unique_name_in_owner = true
+layout_mode = 2
+text = "..."
+
+[node name="CollisionSeparator" type="HSeparator" parent="TabContainer/CreateMobTab/ScrollContainer/Other" unique_id=1996206830]
+layout_mode = 2
+
+[node name="CollisionLabel" type="Label" parent="TabContainer/CreateMobTab/ScrollContainer/Other" unique_id=1996206831]
+layout_mode = 2
+text = "Collision"
+
+[node name="CollisionLayersHBox" type="HBoxContainer" parent="TabContainer/CreateMobTab/ScrollContainer/Other" unique_id=1996206832]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CollisionLayersIcon" type="TextureRect" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionLayersHBox" unique_id=1996206833]
+unique_name_in_owner = true
+self_modulate = Color(1, 1, 1, 0.85)
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-6, 0)
+offset_transform_scale = Vector2(1.5, 1.5)
+texture = SubResource("DPITexture_17xjf")
+stretch_mode = 3
+
+[node name="CollisionLayersLabel" type="Label" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionLayersHBox" unique_id=1996206834]
+layout_mode = 2
+tooltip_text = "The identity of this body: the categories it belongs to. Other bodies detect it only if their mask includes one of these layers.
+
+Example: a mob on layer 2 ('Enemies') is seen by a player whose mask includes layer 2."
+mouse_filter = 1
+text = "Collision Layers:"
+script = ExtResource("9_ttlbl")
+
+[node name="CollisionLayersGrid" type="GridContainer" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionLayersHBox" unique_id=1996206835]
+unique_name_in_owner = true
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(20, 0)
+columns = 8
+
+[node name="LayerButton1" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionLayersHBox/CollisionLayersGrid" unique_id=1996206840]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+button_pressed = true
+text = "1"
+
+[node name="LayerButton2" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionLayersHBox/CollisionLayersGrid" unique_id=1996206841]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+text = "2"
+
+[node name="LayerButton3" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionLayersHBox/CollisionLayersGrid" unique_id=1996206842]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+text = "3"
+
+[node name="LayerButton4" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionLayersHBox/CollisionLayersGrid" unique_id=1996206843]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+text = "4"
+
+[node name="LayerButton5" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionLayersHBox/CollisionLayersGrid" unique_id=1996206844]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+text = "5"
+
+[node name="LayerButton6" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionLayersHBox/CollisionLayersGrid" unique_id=1996206845]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+text = "6"
+
+[node name="LayerButton7" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionLayersHBox/CollisionLayersGrid" unique_id=1996206846]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+text = "7"
+
+[node name="LayerButton8" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionLayersHBox/CollisionLayersGrid" unique_id=1996206847]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+text = "8"
+
+[node name="LayerButton9" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionLayersHBox/CollisionLayersGrid" unique_id=1996206848]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+text = "9"
+
+[node name="LayerButton10" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionLayersHBox/CollisionLayersGrid" unique_id=1996206849]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+text = "10"
+
+[node name="LayerButton11" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionLayersHBox/CollisionLayersGrid" unique_id=1996206850]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+text = "11"
+
+[node name="LayerButton12" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionLayersHBox/CollisionLayersGrid" unique_id=1996206851]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+text = "12"
+
+[node name="LayerButton13" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionLayersHBox/CollisionLayersGrid" unique_id=1996206852]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+text = "13"
+
+[node name="LayerButton14" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionLayersHBox/CollisionLayersGrid" unique_id=1996206853]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+text = "14"
+
+[node name="LayerButton15" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionLayersHBox/CollisionLayersGrid" unique_id=1996206854]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+text = "15"
+
+[node name="LayerButton16" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionLayersHBox/CollisionLayersGrid" unique_id=1996206855]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+text = "16"
+
+[node name="CollisionMasksHBox" type="HBoxContainer" parent="TabContainer/CreateMobTab/ScrollContainer/Other" unique_id=1996206836]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CollisionMasksIcon" type="TextureRect" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionMasksHBox" unique_id=1996206837]
+unique_name_in_owner = true
+self_modulate = Color(1, 1, 1, 0.85)
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-6, 0)
+offset_transform_scale = Vector2(1.5, 1.5)
+texture = SubResource("DPITexture_5ld1s")
+stretch_mode = 3
+
+[node name="CollisionMasksLabel" type="Label" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionMasksHBox" unique_id=1996206838]
+layout_mode = 2
+tooltip_text = "The detection filter of this body: the layers it checks for collisions. Layers not set here are ignored entirely.
+
+Example: a mask of layer 1 ('World') collides with walls and terrain but walks through other enemies."
+mouse_filter = 1
+text = "Collision Masks:"
+script = ExtResource("9_ttlbl")
+
+[node name="CollisionMasksGrid" type="GridContainer" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionMasksHBox" unique_id=1996206839]
+unique_name_in_owner = true
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(20, 0)
+columns = 8
+
+[node name="MaskButton1" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionMasksHBox/CollisionMasksGrid" unique_id=1996206856]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+button_pressed = true
+text = "1"
+
+[node name="MaskButton2" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionMasksHBox/CollisionMasksGrid" unique_id=1996206857]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+text = "2"
+
+[node name="MaskButton3" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionMasksHBox/CollisionMasksGrid" unique_id=1996206858]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+text = "3"
+
+[node name="MaskButton4" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionMasksHBox/CollisionMasksGrid" unique_id=1996206859]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+text = "4"
+
+[node name="MaskButton5" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionMasksHBox/CollisionMasksGrid" unique_id=1996206860]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+text = "5"
+
+[node name="MaskButton6" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionMasksHBox/CollisionMasksGrid" unique_id=1996206861]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+text = "6"
+
+[node name="MaskButton7" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionMasksHBox/CollisionMasksGrid" unique_id=1996206862]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+text = "7"
+
+[node name="MaskButton8" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionMasksHBox/CollisionMasksGrid" unique_id=1996206863]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+text = "8"
+
+[node name="MaskButton9" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionMasksHBox/CollisionMasksGrid" unique_id=1996206864]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+text = "9"
+
+[node name="MaskButton10" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionMasksHBox/CollisionMasksGrid" unique_id=1996206865]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+text = "10"
+
+[node name="MaskButton11" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionMasksHBox/CollisionMasksGrid" unique_id=1996206866]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+text = "11"
+
+[node name="MaskButton12" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionMasksHBox/CollisionMasksGrid" unique_id=1996206867]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+text = "12"
+
+[node name="MaskButton13" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionMasksHBox/CollisionMasksGrid" unique_id=1996206868]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+text = "13"
+
+[node name="MaskButton14" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionMasksHBox/CollisionMasksGrid" unique_id=1996206869]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+text = "14"
+
+[node name="MaskButton15" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionMasksHBox/CollisionMasksGrid" unique_id=1996206870]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+text = "15"
+
+[node name="MaskButton16" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/CollisionMasksHBox/CollisionMasksGrid" unique_id=1996206871]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+toggle_mode = true
+text = "16"
+
+[node name="ExperimentalSeparator" type="HSeparator" parent="TabContainer/CreateMobTab/ScrollContainer/Other" unique_id=7734224]
+layout_mode = 2
+
+[node name="ExperimentalLabel" type="Label" parent="TabContainer/CreateMobTab/ScrollContainer/Other" unique_id=7734225]
+layout_mode = 2
+text = "⚗ Experimental: Add Animation"
+
+[node name="ExperimentalPanel" type="VBoxContainer" parent="TabContainer/CreateMobTab/ScrollContainer/Other" unique_id=7734226]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AddAnimButton" type="Button" parent="TabContainer/CreateMobTab/ScrollContainer/Other/ExperimentalPanel" unique_id=7734227]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+ Add Animation"
+
+[node name="AnimQueueContainer" type="VBoxContainer" parent="TabContainer/CreateMobTab/ScrollContainer/Other/ExperimentalPanel" unique_id=7734228]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="footer" type="HBoxContainer" parent="TabContainer/CreateMobTab" unique_id=1504731202]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="CreateIcon" type="TextureRect" parent="TabContainer/CreateMobTab/footer" unique_id=2000000016]
+unique_name_in_owner = true
+visible = false
+self_modulate = Color(1, 1, 1, 0.85)
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.5, 1.5)
+texture = ExtResource("16_17xjf")
+stretch_mode = 3
+
+[node name="CreateButton" type="Button" parent="TabContainer/CreateMobTab/footer" unique_id=2116420728]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.59
+offset_transform_enabled = true
+offset_transform_visual_only = false
+theme_override_font_sizes/font_size = 24
+text = "Create Mob"
+icon = ExtResource("16_17xjf")
+expand_icon = true
+
+[node name="StatusLabel" type="Label" parent="TabContainer/CreateMobTab/footer" unique_id=919698579]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+
+[node name="NpcScrollContainer" type="ScrollContainer" parent="TabContainer" unique_id=1153191757]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 750)
+layout_mode = 2
+metadata/_tab_index = 2
+metadata/_tab_name = "Create NPC"
+
+[node name="NpcForm" type="Control" parent="TabContainer/NpcScrollContainer" unique_id=1915756773]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NpcMockForm" type="VBoxContainer" parent="TabContainer/NpcScrollContainer/NpcForm" unique_id=2200000001]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.35)
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="NpcNoticePanel" type="PanelContainer" parent="TabContainer/NpcScrollContainer/NpcForm" unique_id=2200000002]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_npc_notice")
+
+[node name="NpcNoticeVBox" type="VBoxContainer" parent="TabContainer/NpcScrollContainer/NpcForm/NpcNoticePanel" unique_id=2200000003]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="NpcNoticeTitle" type="Label" parent="TabContainer/NpcScrollContainer/NpcForm/NpcNoticePanel/NpcNoticeVBox" unique_id=2200000004]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Feature in development."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="NpcNoticeBody" type="Label" parent="TabContainer/NpcScrollContainer/NpcForm/NpcNoticePanel/NpcNoticeVBox" unique_id=2200000005]
+layout_mode = 2
+text = "If you'd like to see NPC creation in MobCreator, consider supporting me on Ko-fi or becoming a Patreon member."
+autowrap_mode = 2
+horizontal_alignment = 1
+
+[node name="NpcNoticeLinks" type="HBoxContainer" parent="TabContainer/NpcScrollContainer/NpcForm/NpcNoticePanel/NpcNoticeVBox" unique_id=2200000006]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="NpcKofiLink" type="LinkButton" parent="TabContainer/NpcScrollContainer/NpcForm/NpcNoticePanel/NpcNoticeVBox/NpcNoticeLinks" unique_id=2200000007]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 2
+text = "Ko-fi"
+underline = 1
+
+[node name="NpcPatreonLink" type="LinkButton" parent="TabContainer/NpcScrollContainer/NpcForm/NpcNoticePanel/NpcNoticeVBox/NpcNoticeLinks" unique_id=2200000008]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 2
+text = "Patreon"
+underline = 1
+
+
+[node name="header" type="HBoxContainer" parent="." unique_id=1221518675]
+layout_mode = 0
+offset_left = 672.0
+offset_top = 20.0
+offset_right = 740.0
+offset_bottom = 84.0
+
+[node name="TabBar" type="TabBar" parent="." unique_id=1830455409]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+current_tab = 0
+tab_count = 1

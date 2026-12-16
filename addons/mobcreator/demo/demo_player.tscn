@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c481msaj26kvp"]
+
+[ext_resource type="Script" uid="uid://cf4ne4v0tosjo" path="res://addons/mobcreator/demo/demo_player.gd" id="1_demo_player"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_demo"]
+radius = 16.0
+
+[node name="DemoPlayer" type="CharacterBody2D" unique_id=1556261951]
+collision_layer = 2
+collision_mask = 7
+script = ExtResource("1_demo_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=351883376]
+shape = SubResource("CircleShape2D_demo")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=453394500]
+modulate = Color(0.2, 0.6, 1, 1)

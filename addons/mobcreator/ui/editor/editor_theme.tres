@@ -1,0 +1,125 @@
+[gd_resource type="Theme" format=3 uid="uid://ddjc4tgrv2n4f"]
+
+[ext_resource type="StyleBox" uid="uid://t4nr5yybdodb" path="res://addons/mobcreator/ui/editor/surface_0.tres" id="1_o4gfm"]
+[ext_resource type="Texture2D" path="res://addons/mobcreator/ui/editor/eject_dpi.tres" id="2_1m4b2"]
+[ext_resource type="StyleBox" uid="uid://6u6x1vvp4ddu" path="res://addons/mobcreator/ui/editor/separator_elaborate_light.tres" id="2_ip033"]
+[ext_resource type="StyleBox" uid="uid://cu2jnhkc1ar28" path="res://addons/mobcreator/ui/editor/overlay_0.tres" id="2_tb1c0"]
+[ext_resource type="Texture2D" uid="uid://rj8x2neqdg42" path="res://addons/mobcreator/ui/editor/collapse.png" id="3_6dguj"]
+[ext_resource type="Texture2D" uid="uid://d0gu6ylc0i3n2" path="res://addons/mobcreator/ui/editor/custom_radio_checked.tres" id="4_ip033"]
+[ext_resource type="Texture2D" uid="uid://cbpbjaiswqmew" path="res://addons/mobcreator/ui/editor/eject.png" id="7_mqmyt"]
+[ext_resource type="Texture2D" uid="uid://bdqgu2fvlmfrl" path="res://addons/mobcreator/ui/editor/eject_up.png" id="8_4r6yi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1m4b2"]
+bg_color = Color(0.34117648, 0.32156864, 0.54901963, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45490196, 0.78039217, 0.9254902, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ani87"]
+bg_color = Color(0.19215687, 0.19607843, 0.26666668, 1)
+border_width_left = 2
+border_width_top = 1
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.06666667, 0.06666667, 0.105882354, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mqmyt"]
+bg_color = Color(0.6509804, 0.8901961, 0.6313726, 0.67058825)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6dguj"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m4rrc"]
+bg_color = Color(0.6, 0.6, 0.6, 0.43529412)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_ip033"]
+color = Color(0.5254902, 0.6901961, 0.96862745, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8rktg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hhfpj"]
+border_width_left = 5
+border_width_top = 5
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5372549, 0.7058824, 0.98039216, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p6qc6"]
+content_margin_left = 20.0
+content_margin_right = 20.0
+bg_color = Color(0.6, 0.6, 0.6, 0.16470589)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_color = Color(0.2784314, 0.627451, 0.8980392, 0.5686275)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4r6yi"]
+bg_color = Color(0.23921569, 0.24313726, 0.31764707, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_17xjf"]
+bg_color = Color(0.28627452, 0.29411766, 0.37254903, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ld1s"]
+bg_color = Color(0.6509804, 0.8901961, 0.6313726, 0.2)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 0.2901961)
+
+[resource]
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/styles/hover = SubResource("StyleBoxFlat_1m4b2")
+Button/styles/normal = SubResource("StyleBoxFlat_ani87")
+Button/styles/pressed = SubResource("StyleBoxFlat_mqmyt")
+FoldableContainer/icons/expanded_arrow = ExtResource("2_1m4b2")
+FoldableContainer/icons/expanded_arrow_mirrored = ExtResource("2_1m4b2")
+FoldableContainer/icons/folded_arrow = ExtResource("3_6dguj")
+FoldableContainer/styles/focus = SubResource("StyleBoxFlat_6dguj")
+FoldableContainer/styles/title_hover_panel = SubResource("StyleBoxFlat_m4rrc")
+HSeparator/constants/separation = 4
+HSeparator/styles/separator = SubResource("StyleBoxLine_ip033")
+HSeparatorElaborate/base_type = &"HSeparator"
+HSeparatorElaborate/constants/separation = 14
+HSeparatorElaborate/styles/separator = ExtResource("2_ip033")
+Label/colors/font_color = Color(0.8039216, 0.8392157, 0.95686275, 1)
+Label/styles/normal = SubResource("StyleBoxEmpty_8rktg")
+LineEdit/styles/focus = SubResource("StyleBoxFlat_hhfpj")
+LineEdit/styles/normal = null
+LineEdit/styles/read_only = null
+Panel/styles/panel = ExtResource("1_o4gfm")
+PopupMenu/icons/radio_checked = ExtResource("4_ip033")
+SpinBox/colors/down_pressed_icon_modulate = Color(0.6509804, 0.8901961, 0.6313726, 1)
+SpinBox/colors/up_pressed_icon_modulate = Color(0.6509804, 0.8901961, 0.6313726, 1)
+SpinBox/constants/buttons_vertical_separation = 0
+SpinBox/icons/down = ExtResource("7_mqmyt")
+SpinBox/icons/down_disabled = ExtResource("7_mqmyt")
+SpinBox/icons/down_hover = ExtResource("7_mqmyt")
+SpinBox/icons/down_pressed = ExtResource("7_mqmyt")
+SpinBox/icons/up = ExtResource("8_4r6yi")
+SpinBox/icons/up_disabled = ExtResource("8_4r6yi")
+SpinBox/icons/up_hover = ExtResource("8_4r6yi")
+SpinBox/icons/up_pressed = ExtResource("8_4r6yi")
+SpinBox/icons/updown = null
+TabContainer/styles/panel = ExtResource("1_o4gfm")
+TabContainer/styles/tab_selected = SubResource("StyleBoxFlat_p6qc6")
+Tree/styles/panel = ExtResource("2_tb1c0")
+VBoxContainer/constants/separation = 14
+VScrollBar/styles/grabber = SubResource("StyleBoxFlat_4r6yi")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_17xjf")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_5ld1s")

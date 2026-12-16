@@ -1,0 +1,5 @@
+[gd_resource type="PortableCompressedTexture2D" format=4 uid="uid://d0gu6ylc0i3n2"]
+
+[resource]
+_data = PackedByteArray("AAADAAUAAAABAAAAEAAAABAAAABIAAAAUklGRkAAAABXRUJQVlA4TDMAAAAvD8ADEA8w42M6ofMf8FBU20qEGuA3gCZQyykckVg6LQ0R0f/wEljyTCdXxM9V57MlAS8A")
+size_override = Vector2(16, 16)

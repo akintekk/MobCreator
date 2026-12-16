@@ -1,0 +1,8 @@
+.godot/
+staging/
+dist/
+__pycache__/
+*.pyc
+*.zip
+*.tmp
+.DS_Store

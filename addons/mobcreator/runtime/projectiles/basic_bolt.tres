@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="MobProjectileProfile" format=3]
+
+[ext_resource type="Script" path="res://addons/mobcreator/runtime/projectiles/mob_projectile_profile.gd" id="1_u75ap"]
+
+[resource]
+script = ExtResource("1_u75ap")
+display_name = "Basic Bolt"
+visual_id = &"pj4_energy_pellet_large_white_ee67c082f6"

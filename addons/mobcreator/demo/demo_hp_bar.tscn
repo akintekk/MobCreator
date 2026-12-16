@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bq6ap10fwm0qx"]
+
+[ext_resource type="Script" uid="uid://dqc68sg5pobum" path="res://addons/mobcreator/demo/demo_hp_bar.gd" id="1_demo_hp"]
+
+[node name="DemoHPBar" type="ProgressBar" unique_id=1197249635]
+offset_right = 40.0
+offset_bottom = 6.0
+show_percentage = false
+script = ExtResource("1_demo_hp")
